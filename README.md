@@ -90,7 +90,7 @@
 | **Arsitektur Sinkronisasi** | Offline-First via Room Database + `sync_pending_queue` + WorkManager |
 | **Infrastruktur Backend** | Zero Custom Backend (Go/Gin/Node/Python standalone ditiadakan) |
 | **Kepatuhan Biaya** | Rp 0 / $0 (Supabase Free Tier & Vercel Hobby Guardrails strictly documented) |
-| **Status Verifikasi** | `DOCUMENTED` (100% Spesifikasi) & `CORE SCAFFOLD UNIT TESTED` (41/41 Tests Lulus 100%) |
+| **Status Verifikasi** | `DOCUMENTED` (100% Spesifikasi) — repo ini berisi dokumentasi saja; kode implementasi dan unit test belum ada di repo |
 
 ---
 
