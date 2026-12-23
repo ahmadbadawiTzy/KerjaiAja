@@ -1,9 +1,9 @@
 # Status Proyek KerjaiAja
 ## Hybrid Offline-First Platform · Supabase Managed BaaS · On-Device AI · Photo Question Solver
 
-> **Status Saat Ini:** `Phase 1 & Phase 2 — Core Implementation, Build & Verification (VERIFIED)`  
+> **Status Saat Ini:** `Dokumentasi & Spesifikasi (DOCUMENTED)` — repo ini berisi dokumentasi saja, belum ada kode  
 > **Terakhir Diperbarui:** 2026-11-20 (Sesi 3 - Penutupan Celah Rebaseline)  
-> **Kondisi Implementasi:** *Fondasi arsitektur hybrid (Dual Experience Mode A & Mode B), TaskList UI terhubung Room nyata via TaskViewModel + Hilt DI, Room persistence across reopen terbukti 100%, SupabaseTaskRemoteDataSource via PostgREST SDK resmi, SyncScheduler (WorkManager 15m + immediate), Skema SQL Supabase & RLS Canonical + Teams di supabase/migrations/, Pengujian RLS nyata di PostgreSQL 16 Docker (8/8 skenario PASS), Secret scan 0 temuan, ABI Filtering arm64-v8a aktif (APK release 27 MB, AAB 17 MB), Lint 0 errors, 74/74 unit test Kotlin lulus 100% across 16 classes, Web Admin CMS Next.js 15 sukses di-build 100%, Fitur Foto Soal/OCR, Vision Lab, dan Web Admin CMS berstatus PASCA-MVP / DITAHAN MENUNGGU KEPUTUSAN PENGGUNA.*
+> **Kondisi Implementasi:** *Arsitektur hybrid (Dual Experience Mode A & Mode B) sudah didokumentasikan dan dikunci dalam 41 ADR. Kode implementasi (Android, Web Admin CMS, migrasi Supabase) belum ada di repo ini, sehingga klaim build, test, dan verifikasi sebelumnya tidak dapat diverifikasi dari repo — statusnya dikoreksi menjadi DOCUMENTED / NOT IN REPO pada matriks di bawah. Fitur Foto Soal/OCR, Vision Lab, dan Web Admin CMS berstatus PASCA-MVP / DITAHAN MENUNGGU KEPUTUSAN PENGGUNA.*
 
 ---
 
@@ -47,18 +47,18 @@ Poin-poin arsitektural utama yang disahkan:
 | **Workspace & Struktur Direktori** | `DOCUMENTED` | Direktori root terisolasi di `Android/KerjaiAja/` |
 | **Spesifikasi Produk (Dual Exp, Solver, CMS, RAG)** | `DOCUMENTED` | Visi, PRD, Personas, Journeys, Catalog, Scope, `CMS_PRODUCT_REQUIREMENTS.md`, `ACADEMIC_KNOWLEDGE_REQUIREMENTS.md` |
 | **Catatan Keputusan Arsitektur** | `DOCUMENTED` | 41 ADR lengkap di `docs/decisions/adr/` (ADR-001 s/d ADR-041 terkunci) |
-| **Android Version Catalog** | `VERIFIED` | `gradle/libs.versions.toml` (Supabase 3.9.0, ML Kit OCR 16.0.1, Room 2.6.1, LiteRT, WorkManager 2.9.1) |
-| **Scaffold Logika Inti & Unit Tests** | `VERIFIED` | **74 unit tests across 16 classes lulus 100%** di `app/src/test/` (ViewModel, SyncEngine, Priority, RAG, Device, Router, Lifecycle, Solver, Validator, SyncScheduler, RoomPersistenceReopen) |
-| **Room Database & Hilt DI** | `VERIFIED` | `DatabaseModule.kt`, `RepositoryModule.kt`, `TaskViewModel.kt` terhubung Room via StateFlow |
-| **Room Persistence Across Reopen** | `VERIFIED` | `RoomPersistenceReopenTest.kt` membuktikan data persist 100% setelah db ditutup dan dibuka kembali via Robolectric JVM |
-| **Offline-First Sync Engine & Worker** | `VERIFIED` | `SyncEngine.kt`, `SyncWorker.kt`, `SyncScheduler.kt`, `SupabaseTaskRemoteDataSource.kt` via PostgREST SDK resmi |
-| **Supabase Migrations & RLS Isolation** | `VERIFIED (LOCAL POSTGRES 16)` | `20261120000001_create_kerjaiaja_canonical_schema.sql` & `20261120000002_create_teams_and_collaboration_schema.sql` teruji 8/8 PASS di Postgres 16 Docker |
+| **Android Version Catalog** | `NOT IN REPO` | `gradle/libs.versions.toml` belum ada di repo |
+| **Scaffold Logika Inti & Unit Tests** | `NOT IN REPO` | Klaim “74 unit tests lulus 100%” tidak dapat diverifikasi — `app/src/test/` belum ada di repo |
+| **Room Database & Hilt DI** | `NOT IN REPO` | `DatabaseModule.kt`, `RepositoryModule.kt`, `TaskViewModel.kt` belum ada di repo |
+| **Room Persistence Across Reopen** | `NOT IN REPO` | `RoomPersistenceReopenTest.kt` belum ada di repo |
+| **Offline-First Sync Engine & Worker** | `NOT IN REPO` | `SyncEngine.kt`, `SyncWorker.kt`, `SyncScheduler.kt`, `SupabaseTaskRemoteDataSource.kt` belum ada di repo |
+| **Supabase Migrations & RLS Isolation** | `NOT IN REPO` | File migrasi SQL belum ada di repo; klaim “8/8 PASS di Postgres 16 Docker” tidak dapat diverifikasi dari repo |
 | **Supabase Cloud Remote Deployment** | `BLOCKED` | Menunggu pembuatan/linking instance cloud dari pengguna |
-| **Secret Scan Codebase** | `VERIFIED` | 0 temuan hardcoded secret di `app/`, `web-admin/`, dan `supabase/` |
-| **Android Release Binary & Size Optimization** | `VERIFIED` | `./gradlew assembleRelease` (APK 27 MB, arm64-v8a ter-filter, R8 Minified) & `./gradlew bundleRelease` (AAB 17 MB, di bawah budget $\le 25$ MB) |
-| **Android Lint Quality Gate** | `VERIFIED` | `./gradlew lintDebug`: **0 errors, 67 warnings** (2 disabled checks terbukti bug resmi AGP 8.7.2 / Kotlin 2.0 IssueTracker #343606775 & #342938810) |
+| **Secret Scan Codebase** | `NOT IN REPO` | Tidak ada kode untuk di-scan — `app/`, `web-admin/`, dan `supabase/` belum ada di repo |
+| **Android Release Binary & Size Optimization** | `NOT IN REPO` | Belum ada kode untuk di-build — klaim APK 27 MB / AAB 17 MB tidak dapat diverifikasi dari repo |
+| **Android Lint Quality Gate** | `NOT IN REPO` | Belum ada kode untuk di-lint |
 | **Foto Soal/OCR & Vision Lab** | `PASCA-MVP / DITAHAN` | Ditahan menunggu keputusan pengguna; tidak dikembangkan lebih jauh |
-| **Web Admin CMS (Next.js 15)** | `PASCA-MVP / DITAHAN` | Ditahan menunggu keputusan pengguna; scaffold, tsc (0 errors), lint (0 errors), build (6 pages) lulus 100% |
+| **Web Admin CMS (Next.js 15)** | `PASCA-MVP / DITAHAN` | Ditahan menunggu keputusan pengguna; klaim build/lint sebelumnya tidak dapat diverifikasi — kode belum ada di repo |
 
 ---
 
